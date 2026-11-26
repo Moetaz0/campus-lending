@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply bg-chalk text-ink font-sans antialiased; }
+  :focus-visible { outline: 3px solid #3355e6; outline-offset: 2px; }
+  h1, h2, h3 { @apply font-bold; }
+}
+
+@layer components {
+  /* Stepped "notched corner" border: four 1-direction shadows leave the corners empty. */
+  .px-card {
+    --px: #c3ccdb;
+    background: #fff;
+    margin: 2px;
+    box-shadow: 0 -2px 0 0 var(--px), 0 2px 0 0 var(--px), -2px 0 0 0 var(--px), 2px 0 0 0 var(--px);
+  }
+  .px-card-ink { --px: #1a2238; }
+
+  .px-btn {
+    --px: #1a2238;
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-bold bg-white text-ink select-none;
+    margin: 2px;
+    box-shadow: 0 -2px 0 0 var(--px), 0 2px 0 0 var(--px), -2px 0 0 0 var(--px), 2px 0 0 0 var(--px),
+      inset 0 -3px 0 0 rgba(26, 34, 56, 0.14);
+    transition: transform 80ms steps(2), background-color 120ms;
+  }
+  .px-btn:hover:not(:disabled) { @apply bg-brand-soft; }
+  .px-btn:active:not(:disabled) { transform: translateY(2px); }
+  .px-btn:disabled { @apply opacity-50 cursor-not-allowed; }
+  .px-btn-primary { @apply bg-brand text-white; --px: #1a2238; }
+  .px-btn-primary:hover:not(:disabled) { @apply bg-brand-dark; }
+  .px-btn-danger { @apply bg-white text-red-700; --px: #b42318; }
+  .px-btn-danger:hover:not(:disabled) { background: #fee4e2; }
+  .px-btn-sm { @apply px-2.5 py-1 text-xs; }
+
+  .px-pill {
+    @apply inline-flex items-center gap-1.5 font-pixel text-[11px] leading-none px-2 py-1.5;
+    margin: 2px;
+    background: var(--bg);
+    color: var(--fg);
+    box-shadow: 0 -2px 0 0 var(--bd), 0 2px 0 0 var(--bd), -2px 0 0 0 var(--bd), 2px 0 0 0 var(--bd);
+  }
+
+  .field {
+    @apply w-full bg-white border-2 border-line px-3 py-2 text-sm text-ink placeholder:text-muted/70;
+  }
+  .field:focus { @apply border-brand; }
+  .label { @apply block text-sm font-bold mb-1; }
+
+  .th { @apply text-left text-xs font-bold text-muted px-4 py-3 border-b-2 border-line bg-chalk/60; }
+  .td { @apply px-4 py-3 text-sm align-middle border-b border-line/70; }
+
+  .pixel-title { @apply font-pixel font-bold tracking-wide; }
+}
+
+/* Stepped animations feel "frame-based" instead of smooth, which is the pixel accent. */
+@keyframes px-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.15; } }
+@keyframes px-bob { 0%, 49% { transform: translateY(0); } 50%, 100% { transform: translateY(-3px); } }
+.px-blink { animation: px-blink 1s steps(1) infinite; }
+.px-bob { animation: px-bob 1.2s steps(1) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .px-blink, .px-bob { animation: none; }
+  * { scroll-behavior: auto !important; }
+}
